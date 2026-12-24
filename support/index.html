@@ -5,17 +5,153 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fretio — Support</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
-        h1, h2 { color: #111827; }
+        :root {
+            --color-primary: #f6a832;
+            --color-primary-foreground: #0c0c0f;
+            --color-primary-muted: #2a2213;
+            --color-background: #0c0c0f;
+            --color-surface: #1c1c1c;
+            --color-border: #2a2a2e;
+            --color-foreground: #ffffff;
+            --color-muted: #8e8e93;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-primary: #f6a832;
+                --color-primary-foreground: #0c0c0f;
+                --color-primary-muted: #fff1d6;
+                --color-background: #f5f5f7;
+                --color-surface: #ffffff;
+                --color-border: #e5e5ea;
+                --color-foreground: #0c0c0f;
+                --color-muted: #6e6e73;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px 64px;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--color-foreground);
+            text-decoration: none;
+        }
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--color-primary);
+            box-shadow: 0 0 12px rgba(246, 168, 50, 0.6);
+        }
+        .nav { display: flex; gap: 8px; }
+        .nav a {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-muted);
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .nav a:hover { color: var(--color-foreground); border-color: var(--color-border); }
+        .nav a.active {
+            color: var(--color-primary);
+            background: var(--color-primary-muted);
+            border-color: rgba(246, 168, 50, 0.35);
+        }
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 32px 28px;
+        }
+        h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.02em; }
+        .subtitle { margin: 0 0 24px; font-size: 0.95rem; color: var(--color-muted); }
+        .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+        .links a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            color: var(--color-foreground);
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.15s ease;
+        }
+        .links a:hover { border-color: var(--color-primary); }
+        .links .arrow { color: var(--color-primary); }
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--color-muted);
+        }
     </style>
 </head>
 <body>
-    <h1>Fretio Support</h1>
-    <p>Need help with Fretio, have feedback, or want to request account deletion?</p>
-    <ul>
-        <li>Report an issue or request help on <a href="https://github.com/success7121995/fretio/issues">GitHub Issues</a></li>
-        <li>Read our <a href="../privacy">Privacy Policy</a></li>
-        <li>Read our <a href="../terms">Terms of Service</a></li>
-    </ul>
+    <main class="container">
+        <header class="header">
+            <a class="brand" href="../privacy">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Fretio</span>
+            </a>
+            <nav class="nav" aria-label="Legal navigation">
+                <a href="../privacy">Privacy</a>
+                <a href="../terms">Terms</a>
+                <a class="active" href="../support">Support</a>
+            </nav>
+        </header>
+
+        <article class="card">
+            <h1>Support</h1>
+            <p class="subtitle">Need help with Fretio, have feedback, or want to request account deletion?</p>
+            <ul class="links">
+                <li>
+                    <a href="https://github.com/success7121995/fretio-privacy/issues">
+                        <span>Report an Issue or Ask a Question</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../privacy">
+                        <span>Privacy Policy</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../terms">
+                        <span>Terms of Service</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </article>
+
+        <footer class="footer">&copy; 2026 Fretio. All rights reserved.</footer>
+    </main>
 </body>
 </html>

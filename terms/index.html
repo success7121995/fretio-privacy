@@ -5,28 +5,141 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fretio — Terms of Service</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
-        h1, h2 { color: #111827; }
-        .updated { color: #6b7280; font-size: 0.9rem; }
+        :root {
+            --color-primary: #f6a832;
+            --color-primary-foreground: #0c0c0f;
+            --color-primary-muted: #2a2213;
+            --color-background: #0c0c0f;
+            --color-surface: #1c1c1c;
+            --color-border: #2a2a2e;
+            --color-foreground: #ffffff;
+            --color-muted: #8e8e93;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --color-primary: #f6a832;
+                --color-primary-foreground: #0c0c0f;
+                --color-primary-muted: #fff1d6;
+                --color-background: #f5f5f7;
+                --color-surface: #ffffff;
+                --color-border: #e5e5ea;
+                --color-foreground: #0c0c0f;
+                --color-muted: #6e6e73;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px 64px;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background: var(--color-background);
+            color: var(--color-foreground);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--color-foreground);
+            text-decoration: none;
+        }
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--color-primary);
+            box-shadow: 0 0 12px rgba(246, 168, 50, 0.6);
+        }
+        .nav { display: flex; gap: 8px; }
+        .nav a {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-muted);
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .nav a:hover { color: var(--color-foreground); border-color: var(--color-border); }
+        .nav a.active {
+            color: var(--color-primary);
+            background: var(--color-primary-muted);
+            border-color: rgba(246, 168, 50, 0.35);
+        }
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 32px 28px;
+        }
+        h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+        .updated { margin: 0 0 28px; font-size: 0.875rem; color: var(--color-muted); }
+        h2 {
+            margin: 28px 0 8px;
+            font-size: 1.05rem;
+            color: var(--color-primary);
+            letter-spacing: -0.01em;
+        }
+        p { margin: 0 0 12px; color: var(--color-foreground); opacity: 0.92; }
+        a { color: var(--color-primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--color-muted);
+        }
     </style>
 </head>
 <body>
-    <h1>Fretio Terms of Service</h1>
-    <p class="updated">Last updated: December 15, 2026</p>
+    <main class="container">
+        <header class="header">
+            <a class="brand" href="../privacy">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Fretio</span>
+            </a>
+            <nav class="nav" aria-label="Legal navigation">
+                <a href="../privacy">Privacy</a>
+                <a class="active" href="../terms">Terms</a>
+                <a href="../support">Support</a>
+            </nav>
+        </header>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By using the Fretio mobile application, you agree to these Terms of Service.</p>
+        <article class="card">
+            <h1>Terms of Service</h1>
+            <p class="updated">Last updated: December 24, 2026</p>
 
-    <h2>2. Use of the App</h2>
-    <p>Fretio provides guitar tools including a tuner, metronome, chord library, and audio-to-tablature transcription for personal, non-commercial educational and practice use. You are responsible for ensuring you have rights to any audio you submit for transcription.</p>
+            <h2>1. Acceptance of Terms</h2>
+            <p>By downloading or using the Fretio mobile application, you agree to these Terms of Service.</p>
 
-    <h2>3. Accuracy &amp; Availability</h2>
-    <p>Audio transcription and tablature generation are provided on an "as-is" basis without warranties of 100% musical accuracy or uninterrupted availability.</p>
+            <h2>2. Use of the App</h2>
+            <p>Fretio provides guitar tools including a tuner, metronome, chord library, and practice utilities for personal, non-commercial educational and practice use.</p>
 
-    <h2>4. Accounts</h2>
-    <p>You may use Fretio offline or sign in with Google or Apple. You may delete your account at any time.</p>
+            <h2>3. Accuracy &amp; Availability</h2>
+            <p>Tuning, chord voicings, and audio analysis features are provided on an &ldquo;as-is&rdquo; basis without warranties of uninterrupted availability or 100% musical accuracy.</p>
 
-    <h2>5. Contact</h2>
-    <p>For questions regarding these Terms, please visit <a href="../support">Fretio Support</a>.</p>
+            <h2>4. Accounts</h2>
+            <p>You may use Fretio offline or sign in with Google or Apple. You may permanently delete your account at any time inside the app under <strong>Settings &rarr; Account &rarr; Delete Account</strong>.</p>
+
+            <h2>5. Contact</h2>
+            <p>For questions regarding these Terms, please visit <a href="../support">Fretio Support</a>.</p>
+        </article>
+
+        <footer class="footer">&copy; 2026 Fretio. All rights reserved.</footer>
+    </main>
 </body>
 </html>
