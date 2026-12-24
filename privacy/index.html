@@ -121,7 +121,7 @@
 
         <article class="card">
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: December 24, 2026</p>
+            <p class="updated">Last updated: <time id="last-updated">December 24, 2026</time></p>
 
             <h2>1. Information We Collect</h2>
             <p>Fretio can be used offline without creating an account. If you choose to sign in with Google or Apple, we receive basic authentication profile details (such as your user ID, display name, and email address) via Firebase Authentication to manage your session.</p>
@@ -139,7 +139,28 @@
             <p>If you have questions about this Privacy Policy, please visit <a href="../support">Fretio Support</a>.</p>
         </article>
 
-        <footer class="footer">&copy; 2026 Fretio. All rights reserved.</footer>
+        <footer class="footer">&copy; <span id="copyright-year">2026</span> Fretio. All rights reserved.</footer>
     </main>
+    <script>
+        (() => {
+            const yearEl = document.getElementById("copyright-year");
+            if (yearEl) {
+                yearEl.textContent = String(new Date().getFullYear());
+            }
+
+            const updatedEl = document.getElementById("last-updated");
+            if (updatedEl && document.lastModified) {
+                const modifiedDate = new Date(document.lastModified);
+                if (!Number.isNaN(modifiedDate.getTime())) {
+                    updatedEl.textContent = new Intl.DateTimeFormat("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                    }).format(modifiedDate);
+                    updatedEl.setAttribute("datetime", modifiedDate.toISOString().slice(0, 10));
+                }
+            }
+        })();
+    </script>
 </body>
 </html>
